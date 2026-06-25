@@ -28,7 +28,7 @@
 /* 1) GitHub の置き場所。**ここの user だけ自分のアカウントに変えれば全URLが通る。**
  *    リポジトリを push したら user を実際の GitHub ユーザー名にするだけ。 */
 const GH = {
-  user:   "YOUR_GITHUB_USERNAME", // ← 自分の GitHub ユーザー名に変更
+  user:   "waytogo-ta",           // GitHub ユーザー名(SSH認証で確認済み)
   repo:   "shotlingua-lp-assets",  // public リポジトリ名(変更したらここも)
   branch: "main",                  // 既定ブランチ
 };
