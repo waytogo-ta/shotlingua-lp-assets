@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotLingua — assets demo</title>
+<!--
+  これは ASSETS 運用の実演ページ。
+  - 画像/動画/背景は全部 ASSETS 経由(data-img / data-video+data-poster / data-bg)。
+  - 素材URL未設定でもレイアウトが壊れない(.asset-missing で隠す / data-requires で節ごと非表示)。
+  - 動画は muted + playsinline + poster(黒画面防止)。読み込み失敗時は poster 画像に差し替え。
+  - CodePen に貼る場合: この <body> 内 HTML を HTML欄、<style> を CSS欄、assets.js を JS欄へ。
+    assets.js の GH.user を自分の GitHub ユーザー名にすれば全 RAW URL が通る。
+-->
+<style>
+  :root{ --accent:#8B5CF6; --accent-deep:#6D28D9; --ink:#1A1A1A; --sub:#6B6B6B; --line:#E8E8E8; }
+  *{ box-sizing:border-box; } body{ margin:0; font-family:-apple-system,system-ui,"Hiragino Sans",sans-serif; color:var(--ink); background:#fff; }
+  section{ max-width:980px; margin:0 auto; padding:64px 20px; }
+  h2{ font-size:28px; font-weight:800; margin:0 0 6px; }
+  p.sub{ color:var(--sub); margin:0 0 24px; }
+
+  /* 未設定アセットは隠す(レイアウトを崩さない) */
+  .asset-missing{ display:none !important; }
+
+  .hero{ position:relative; height:70vh; min-height:480px; display:grid; place-items:center; color:#fff; overflow:hidden;
+         background:linear-gradient(135deg,var(--accent),var(--accent-deep)); }
+  .hero video,.hero .asset-video-fallback{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; }
+  .hero .copy{ position:relative; text-align:center; padding:0 20px; }
+  .hero h1{ font-size:40px; font-weight:900; margin:0 0 10px; }
+
+  .people{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .people img{ width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:16px; background:#F3F1FB; }
+  @media(max-width:680px){ .people{ grid-template-columns:repeat(2,1fr);} }
+
+  .bg-card{ height:280px; border-radius:18px; background:#F3F1FB center/cover no-repeat; }
+  .video-box{ width:100%; max-width:380px; aspect-ratio:9/16; border-radius:18px; overflow:hidden; background:#000; }
+  .video-box video,.video-box .asset-video-fallback{ width:100%; height:100%; object-fit:cover; }
+</style>
+</head>
+<body>
+
+  <!-- ヒーロー: 背景に主役の動画(poster必須・autoplayはmuted/playsinline) -->
+  <div class="hero">
+    <video data-video="heroVideo" data-poster="heroPoster" autoplay muted loop playsinline aria-label="ShotLingua hero"></video>
+    <div class="copy">
+      <h1>練習相手を、探さない。</h1>
+      <p>相手は母国語のまま、あなたの画面には学習言語で届く。</p>
+    </div>
+  </div>
+
+  <!-- 人物(主役は人): 4枚のポートレートを ASSETS から -->
+  <section>
+    <h2>世界中の友達と</h2>
+    <p class="sub">スワイプで気の合う相手を見つけて、翻訳チャットで話す。</p>
+    <div class="people">
+      <img data-img="personEnWoman"   alt="英語話者の女性">
+      <img data-img="personKoMan"     alt="韓国系の男性">
+      <img data-img="personJpWoman"   alt="日本人女性">
+      <img data-img="personAsiaWoman" alt="東アジアの女性">
+    </div>
+  </section>
+
+  <!-- 縦型デモ動画 + 背景画像(background-image)の例 -->
+  <section style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center">
+    <div class="video-box">
+      <video data-video="feedDemoVideo" data-poster="feedDemoPoster" autoplay muted loop playsinline aria-label="feed demo"></video>
+    </div>
+    <div>
+      <h2>動画で話すキッカケ</h2>
+      <p class="sub">今をシェアすると、友達の投稿も見られる。</p>
+      <div class="bg-card" data-bg="connectDemoPoster"></div>
+    </div>
+  </section>
+
+  <!-- 未設定素材が必要な節は丸ごと非表示(meetupThreadScreen はまだ ASSETS に無い→消える) -->
+  <section data-requires="meetupThreadScreen">
+    <h2>交流スレ(まだ素材未設定なので非表示になる)</h2>
+    <img data-img="meetupThreadScreen" alt="meetup">
+  </section>
+
+  <script src="assets.js"></script>
+</body>
+</html>
